@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社会科 結果照会｜なかおん中学校</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css">
+  <style>
+    :root {
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-size: 16px;
+    }
+    [data-theme="light"] {
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #666;
+      --primary: #1976d2;
+      --primary-hover: #1565c0;
+      --accent: #0d47a1;
+      --border: #e0e0e0;
+      --success: #2e7d32;
+      --error: #c62828;
+      --loader-bg: rgba(255,255,255,0.9);
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --surface: #1e1e1e;
+      --text: #e0e0e0;
+      --text-muted: #b0b0b0;
+      --primary: #42a5f5;
+      --primary-hover: #64b5f6;
+      --accent: #90caf9;
+      --border: #333;
+      --success: #66bb6a;
+      --error: #ef5350;
+      --loader-bg: rgba(18,18,18,0.95);
+    }
+    [data-theme="ocean"] {
+      --bg: #e3f2fd;
+      --surface: #ffffff;
+      --text: #0d47a1;
+      --text-muted: #1565c0;
+      --primary: #0288d1;
+      --primary-hover: #0277bd;
+      --accent: #03a9f4;
+      --border: #b3e5fc;
+      --success: #00838f;
+      --error: #c62828;
+      --loader-bg: rgba(227,242,253,0.95);
+    }
+    [data-theme="forest"] {
+      --bg: #e8f5e9;
+      --surface: #ffffff;
+      --text: #1b5e20;
+      --text-muted: #2e7d32;
+      --primary: #388e3c;
+      --primary-hover: #2e7d32;
+      --accent: #66bb6a;
+      --border: #c8e6c9;
+      --success: #1b5e20;
+      --error: #c62828;
+      --loader-bg: rgba(232,245,233,0.95);
+    }
+    [data-theme="sunset"] {
+      --bg: #fff3e0;
+      --surface: #ffffff;
+      --text: #e65100;
+      --text-muted: #ef6c00;
+      --primary: #f57c00;
+      --primary-hover: #ef6c00;
+      --accent: #ff9800;
+      --border: #ffe0b2;
+      --success: #2e7d32;
+      --error: #c62828;
+      --loader-bg: rgba(255,243,224,0.95);
+    }
+    [data-theme="sakura"] {
+      --bg: #fce4ec;
+      --surface: #ffffff;
+      --text: #880e4f;
+      --text-muted: #ad1457;
+      --primary: #c2185b;
+      --primary-hover: #ad1457;
+      --accent: #ec407a;
+      --border: #f8bbd9;
+      --success: #2e7d32;
+      --error: #c62828;
+      --loader-bg: rgba(252,228,236,0.95);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--font-size);
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      padding: 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 0 0 0.25rem 0;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: var(--font-size);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--border);
+      color: var(--text);
+      margin-top: 0.75rem;
+    }
+    .btn-secondary:hover { background: var(--text-muted); color: var(--surface); }
+    .result-area {
+      display: none;
+      margin-top: 1rem;
+    }
+    .result-area.visible { display: block; }
+    .result-message {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .result-message.qualified { color: var(--success); font-weight: 500; }
+    .result-message.disqualified { color: var(--error); font-weight: 500; }
+    .result-message.pending,
+    .result-message.not_found { color: var(--text); }
+    .gem-link-wrap {
+      margin: 1rem 0;
+    }
+    .gem-link-wrap a {
+      color: var(--primary);
+      word-break: break-all;
+      text-decoration: underline;
+    }
+    .gem-link-wrap a:hover { color: var(--primary-hover); }
+    .gem-url-missing-msg { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+    .header-actions {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      transition: background 0.2s;
+    }
+    .icon-btn:hover { background: var(--border); }
+    .header-wrap { position: relative; padding-top: 8px; }
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--loader-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.4s ease-out;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-overlay.visible { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 360px;
+      width: 100%;
+      border: 1px solid var(--border);
+    }
+    .modal h2 { margin: 0 0 1rem 0; font-size: 1.25rem; }
+    .modal-option { margin-bottom: 1rem; }
+    .modal-option label { display: block; margin-bottom: 0.35rem; font-weight: 500; }
+    .modal-option select {
+      width: 100%;
+      padding: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 1.25rem; }
+    .modal-actions .btn { flex: 1; }
+    .form-section { display: block; }
+    .form-section.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <p style="margin-top:12px; color: var(--text-muted);">読み込み中…</p>
+  </div>
+  <div class="container">
+    <div class="header-wrap">
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btnTour" title="使い方を見る" aria-label="使い方を見る">
+          <span class="material-icons">help_outline</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnSettings" title="設定" aria-label="設定">
+          <span class="material-icons">settings</span>
+        </button>
+      </div>
+      <h1>なかおん中学校</h1>
+      <p class="subtitle">社会科 結果照会</p>
+    </div>
+    <div class="card form-section" id="formSection">
+      <form id="lookupForm">
+        <div class="form-group">
+          <label for="inputName">氏名</label>
+          <input type="text" id="inputName" name="name" required placeholder="氏名を入力" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="inputPassword">パスワード（6桁）</label>
+          <input type="password" id="inputPassword" name="password" required placeholder="6桁のパスワード" autocomplete="off" maxlength="6" inputmode="numeric" pattern="[0-9０-９]*">
+        </div>
+        <button type="submit" class="btn btn-primary" id="btnSubmit">
+          <span class="material-icons" style="font-size:1.2rem;">search</span>
+          結果を確認する
+        </button>
+      </form>
+    </div>
+    <div class="card result-area" id="resultSection">
+      <div class="result-message" id="resultMessage"></div>
+      <div class="gem-link-wrap" id="gemLinkWrap" style="display:none;">
+        <p style="margin:0 0 0.5rem 0;">以下のリンクからAIと対話できます。</p>
+        <a id="gemLink" href="#" target="_blank" rel="noopener">共有Gemを開く</a>
+      </div>
+      <div class="gem-link-wrap" id="gemUrlMissingWrap" style="display:none;">
+        <p class="gem-url-missing-msg">共有Gemのリンクが設定シートに登録されていません。先生にご連絡ください。</p>
+      </div>
+      <button type="button" class="btn btn-secondary" id="btnAgain">もう一度照会する</button>
+    </div>
+  </div>
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <h2>設定</h2>
+      <div class="modal-option">
+        <label for="settingTheme">テーマ</label>
+        <select id="settingTheme">
+          <option value="light">ライト</option>
+          <option value="dark">ダーク</option>
+          <option value="ocean">オーシャン</option>
+          <option value="forest">フォレスト</option>
+          <option value="sunset">サンセット</option>
+          <option value="sakura">サクラ</option>
+        </select>
+      </div>
+      <div class="modal-option">
+        <label for="settingFontSize">文字サイズ</label>
+        <select id="settingFontSize">
+          <option value="14">小</option>
+          <option value="16">標準</option>
+          <option value="18">大</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnResetSettings">設定をリセット</button>
+        <button type="button" class="btn btn-primary" id="btnCloseSettings">閉じる</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
+  <script>
+    (function() {
+      var STORAGE_KEYS = { theme: 'result_inquiry_theme', fontSize: 'result_inquiry_fontSize' };
+      var root = document.documentElement;
+      function applyTheme(theme) {
+        theme = theme || 'light';
+        root.setAttribute('data-theme', theme);
+      }
+      function applyFontSize(size) {
+        size = size || '16';
+        root.style.setProperty('--font-size', size + 'px');
+      }
+      function loadSettings() {
+        var theme = localStorage.getItem(STORAGE_KEYS.theme) || 'light';
+        var fontSize = localStorage.getItem(STORAGE_KEYS.fontSize) || '16';
+        applyTheme(theme);
+        applyFontSize(fontSize);
+        var themeSelect = document.getElementById('settingTheme');
+        var fontSizeSelect = document.getElementById('settingFontSize');
+        if (themeSelect) themeSelect.value = theme;
+        if (fontSizeSelect) fontSizeSelect.value = fontSize;
+      }
+      function hideLoader() {
+        var loader = document.getElementById('loader');
+        if (loader) {
+          loader.classList.add('hidden');
+          setTimeout(function() { loader.style.display = 'none'; }, 450);
+        }
+      }
+      window.addEventListener('DOMContentLoaded', function() {
+        loadSettings();
+        setTimeout(hideLoader, 400);
+      });
+      document.getElementById('btnSettings').addEventListener('click', function() {
+        loadSettings();
+        document.getElementById('settingsModal').classList.add('visible');
+      });
+      document.getElementById('btnCloseSettings').addEventListener('click', function() {
+        document.getElementById('settingsModal').classList.remove('visible');
+      });
+      document.getElementById('settingTheme').addEventListener('change', function() {
+        var v = this.value;
+        applyTheme(v);
+        localStorage.setItem(STORAGE_KEYS.theme, v);
+      });
+      document.getElementById('settingFontSize').addEventListener('change', function() {
+        var v = this.value;
+        applyFontSize(v);
+        localStorage.setItem(STORAGE_KEYS.fontSize, v);
+      });
+      document.getElementById('btnResetSettings').addEventListener('click', function() {
+        localStorage.removeItem(STORAGE_KEYS.theme);
+        localStorage.removeItem(STORAGE_KEYS.fontSize);
+        applyTheme('light');
+        applyFontSize('16');
+        document.getElementById('settingTheme').value = 'light';
+        document.getElementById('settingFontSize').value = '16';
+      });
+      document.getElementById('settingsModal').addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('visible');
+      });
+      var driverFn = (window.driver && window.driver.js && window.driver.js.driver) ? window.driver.js.driver : null;
+      var driverObj = driverFn ? driverFn({
+        showProgress: true,
+        steps: [
+          { element: 'h1', popover: { title: 'なかおん中学校', description: '社会科の結果照会ページです。' } },
+          { element: '#inputName', popover: { title: '氏名', description: 'あなたの氏名を入力してください。' } },
+          { element: '#inputPassword', popover: { title: 'パスワード', description: '先生から伝えられた6桁のパスワードを入力してください。' } },
+          { element: '#btnSubmit', popover: { title: '結果を確認', description: '入力後、このボタンで結果を表示します。' } },
+          { element: '#btnSettings', popover: { title: '設定', description: 'テーマや文字サイズを変更できます。' } }
+        ]
+      }) : null;
+      document.getElementById('btnTour').addEventListener('click', function() { if (driverObj && driverObj.drive) driverObj.drive(); });
+      var formSection = document.getElementById('formSection');
+      var resultSection = document.getElementById('resultSection');
+      var resultMessage = document.getElementById('resultMessage');
+      var gemLinkWrap = document.getElementById('gemLinkWrap');
+      var gemUrlMissingWrap = document.getElementById('gemUrlMissingWrap');
+      var gemLink = document.getElementById('gemLink');
+      var btnSubmit = document.getElementById('btnSubmit');
+      document.getElementById('lookupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var name = document.getElementById('inputName').value.trim();
+        var password = document.getElementById('inputPassword').value;
+        if (!name || !password) return;
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = '照会中…';
+        google.script.run
+          .withSuccessHandler(function(res) {
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = '<span class="material-icons" style="font-size:1.2rem;">search</span> 結果を確認する';
+            if (!res.success) {
+              resultMessage.textContent = res.error || 'エラーが発生しました。';
+              resultMessage.className = 'result-message not_found';
+              gemLinkWrap.style.display = 'none';
+              formSection.classList.add('hidden');
+              resultSection.classList.add('visible');
+              return;
+            }
+            formSection.classList.add('hidden');
+            resultSection.classList.add('visible');
+            resultMessage.className = 'result-message ' + (res.type === 'qualified' ? 'qualified' : res.type === 'disqualified' ? 'disqualified' : res.type === 'not_found' ? 'not_found' : 'pending');
+            if (res.type === 'qualified') {
+              resultMessage.textContent = (res.displayName || name) + 'さん、合格です';
+              gemUrlMissingWrap.style.display = 'none';
+              if (res.gemUrl) {
+                gemLink.href = res.gemUrl;
+                gemLink.textContent = res.gemUrl;
+                gemLinkWrap.style.display = 'block';
+              } else {
+                gemLinkWrap.style.display = 'none';
+                gemUrlMissingWrap.style.display = 'block';
+              }
+            } else if (res.type === 'disqualified') {
+              resultMessage.textContent = (res.displayName || name) + 'さん、' + (res.message || '不合格です。写真を再提出してください。');
+              gemLinkWrap.style.display = 'none';
+              gemUrlMissingWrap.style.display = 'none';
+            } else {
+              resultMessage.textContent = res.message || '該当する結果がありません。氏名とパスワードを確認してください。';
+              gemLinkWrap.style.display = 'none';
+              gemUrlMissingWrap.style.display = 'none';
+            }
+          })
+          .withFailureHandler(function(err) {
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = '<span class="material-icons" style="font-size:1.2rem;">search</span> 結果を確認する';
+            resultMessage.textContent = '通信エラーです。しばらくしてから再度お試しください。';
+            resultMessage.className = 'result-message not_found';
+            gemLinkWrap.style.display = 'none';
+            gemUrlMissingWrap.style.display = 'none';
+            formSection.classList.add('hidden');
+            resultSection.classList.add('visible');
+          })
+          .lookupResult(name, password);
+      });
+      document.getElementById('btnAgain').addEventListener('click', function() {
+        resultSection.classList.remove('visible');
+        formSection.classList.remove('hidden');
+        document.getElementById('inputPassword').value = '';
+        resultMessage.textContent = '';
+        gemLinkWrap.style.display = 'none';
+        gemUrlMissingWrap.style.display = 'none';
+      });
+    })();
+  </script>
+</body>
+</html>
